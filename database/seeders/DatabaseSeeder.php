@@ -8,12 +8,8 @@ use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database with initial FlipPlay data.
-     */
     public function run(): void
     {
-        // 1. Seed Pengguna (FlipPlay Users dari Modul 3)
         $aldi = User::updateOrCreate(
             ['username' => 'aldi_fp'],
             [
@@ -32,9 +28,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // 2. Seed Media (Anime, Manga, Novel dari Modul 3)
         $mediaData = [
-            // Anime
             [
                 'title'        => 'Steins;Gate',
                 'type'         => 'Anime',
@@ -62,7 +56,6 @@ class DatabaseSeeder extends Seeder
                 'creator'      => 'WIT Studio / MAPPA',
                 'status'       => 'Completed',
             ],
-            // Manga
             [
                 'title'        => 'Berserk',
                 'type'         => 'Manga',
@@ -90,7 +83,6 @@ class DatabaseSeeder extends Seeder
                 'creator'      => 'Naoki Urasawa',
                 'status'       => 'Completed',
             ],
-            // Novel
             [
                 'title'        => 'Re:Zero - Starting Life in Another World',
                 'type'         => 'Novel',
@@ -128,8 +120,6 @@ class DatabaseSeeder extends Seeder
             );
         }
 
-        // 3. Seed Koleksi Pengguna (Many-to-Many)
-        // Aldi mengoleksi Steins;Gate, Demon Slayer, Berserk, dan Re:Zero
         $aldi->media()->syncWithoutDetaching([
             $createdMedia['Steins;Gate']->id,
             $createdMedia['Demon Slayer: Kimetsu no Yaiba']->id,
@@ -137,7 +127,6 @@ class DatabaseSeeder extends Seeder
             $createdMedia['Re:Zero - Starting Life in Another World']->id,
         ]);
 
-        // Sari mengoleksi One Piece dan Monster
         $sari->media()->syncWithoutDetaching([
             $createdMedia['One Piece']->id,
             $createdMedia['Monster']->id,

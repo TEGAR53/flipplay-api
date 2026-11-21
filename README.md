@@ -189,21 +189,3 @@ File Postman Collection siap pakai telah disediakan di root proyek:
 
 ---
 
-## 💡 Materi Pemahaman & Tanya Jawab Demo (Nilai 10%)
-
-### 1. Mengapa menggunakan `belongsToMany` dan tabel pivot?
-> **Jawaban:** Relasi antara `User` dan `Media` adalah relasi **banyak-ke-banyak (Many-to-Many)**. Satu pengguna dapat memiliki banyak media dalam koleksinya, dan satu media yang sama dapat dikoleksi oleh banyak pengguna yang berbeda. Untuk merepresentasikan struktur ini secara normalisasi basis data, diperlukan tabel perantara (**pivot table**) yaitu `media_user` yang menyimpan pasangan foreign key `user_id` dan `media_id`.
-
-### 2. Mengapa validasi dipisah ke `FormRequest` bukan langsung di Controller?
-> **Jawaban:** Mengikuti prinsip **Single Responsibility Principle (SRP)**. Controller hanya bertugas sebagai pengatur alur (traffic controller) antara HTTP request dan business logic. Dengan memindahkan aturan validasi ke class Form Request terpisah (`StoreMediaRequest`, `AddCollectionRequest`), kode controller menjadi jauh lebih bersih, mudah dibaca, dan aturan validasi dapat digunakan ulang (*reusable*). Laravel otomatis menghentikan request dan mengembalikan respons error **422 Unprocessable Content** beserta pesan spesifik jika validasi gagal.
-
-### 3. Apa fungsi API Resource dan method `whenLoaded()`?
-> **Jawaban:**
-> - **API Resource** bertindak sebagai *transformation layer* antara Model Eloquent dan respons JSON client. Resource menyembunyikan kolom sensitif (seperti password, hash internal), memformat struktur field secara konsisten, dan memisahkan representasi data dari skema tabel database.
-> - **`whenLoaded()`** digunakan untuk memuat data relasi **hanya jika relasi tersebut telah di-eager load** oleh controller (misalnya melalui `$media->load('users')`). Hal ini mencegah masalah **N+1 Query Problem** dan mencegah overhead query database yang tidak perlu pada endpoint yang tidak membutuhkan relasi terkait (misalnya pada endpoint `index`).
-
-### 4. Perbedaan status code `200`, `201`, `404`, dan `422` pada REST API:
-> - **`200 OK`**: Request berhasil diproses (misal: GET daftar media, GET detail, UPDATE, atau DELETE).
-> - **`201 Created`**: Request berhasil dan mengakibatkan entitas baru berhasil dibuat (misal: POST media baru atau attach media ke koleksi).
-> - **`404 Not Found`**: Resource yang dicari (berdasarkan ID pada URL) tidak ditemukan di database.
-> - **`422 Unprocessable Content`**: Request ditolak karena data yang dikirim client tidak lolos validasi (misal: field kosong, data duplikat, atau format salah).

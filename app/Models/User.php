@@ -32,9 +32,6 @@ class User extends Authenticatable
         ];
     }
 
-    /**
-     * Relasi many-to-many: Seorang pengguna memiliki banyak media dalam koleksinya.
-     */
     public function media(): BelongsToMany
     {
         return $this->belongsToMany(Media::class, 'media_user')

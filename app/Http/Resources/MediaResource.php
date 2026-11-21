@@ -20,7 +20,6 @@ class MediaResource extends JsonResource
             'status'       => $this->status,
             'created_at'   => $this->created_at?->toISOString(),
             'updated_at'   => $this->updated_at?->toISOString(),
-            // Eager loading relasi users: hanya dimuat jika relasi 'users' di-load (whenLoaded)
             'collected_by' => $this->whenLoaded('users', function () {
                 return $this->users->map(fn($user) => [
                     'id'       => $user->id,

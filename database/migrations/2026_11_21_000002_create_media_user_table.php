@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('media_user', function (Blueprint $table) {
@@ -17,14 +14,10 @@ return new class extends Migration
             $table->foreignId('media_id')->constrained('media')->cascadeOnDelete();
             $table->timestamps();
 
-            // Mencegah duplikasi media dalam koleksi pengguna yang sama
             $table->unique(['user_id', 'media_id']);
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('media_user');

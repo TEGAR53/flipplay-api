@@ -27,9 +27,6 @@ class Media extends Model
         'rating' => 'float',
     ];
 
-    /**
-     * Relasi many-to-many: Satu media dapat dimasukkan ke dalam koleksi oleh banyak pengguna.
-     */
     public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'media_user')

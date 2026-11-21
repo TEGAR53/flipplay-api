@@ -17,7 +17,6 @@ class UserResource extends JsonResource
             'plan'             => $this->plan,
             'created_at'       => $this->created_at?->toISOString(),
             'total_collection' => $this->whenLoaded('media', fn() => $this->media->count()),
-            // Eager loading relasi media: hanya dimuat jika relasi 'media' di-load (whenLoaded)
             'collection'       => MediaResource::collection($this->whenLoaded('media')),
         ];
     }

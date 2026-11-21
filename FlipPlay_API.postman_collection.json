@@ -1,113 +1,56 @@
 {
 	"info": {
-		"_postman_id": "c3a8d9e2-4f1b-47e5-9c20-a8d6b4129e71",
-		"name": "FlipPlay REST API - Modul 4",
-		"description": "Postman Collection pengujian lengkap REST API FlipPlay (Laravel 12) untuk Demo Modul 4. Mencakup seluruh skenario Happy Path dan Failure Path.",
-		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+		"name": "FlipPlay REST API",
+		"description": "Demo Modul 4 Pemrograman Web - FlipPlay REST API Laravel 12",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json"
 	},
 	"item": [
 		{
 			"name": "1. Media (CRUD Standar)",
 			"item": [
 				{
-					"name": "GET - Tampilkan Semua Media (Index)",
+					"name": "1. GET - Tampilkan Semua Media",
 					"request": {
+						"url": "http://127.0.0.1:8000/api/media",
 						"method": "GET",
 						"header": [
 							{
 								"key": "Accept",
 								"value": "application/json"
 							}
-						],
-						"url": {
-							"raw": "http://127.0.0.1:8000/api/media",
-							"protocol": "http",
-							"host": [
-								"127",
-								"0",
-								"0",
-								"1"
-							],
-							"port": "8000",
-							"path": [
-								"api",
-								"media"
-							]
-						}
-					},
-					"response": []
+						]
+					}
 				},
 				{
-					"name": "GET - Cari Media Berdasarkan Judul (Query Filter)",
+					"name": "2. GET - Cari Media Berdasarkan Judul (Filter)",
 					"request": {
+						"url": "http://127.0.0.1:8000/api/media?title=Demon",
 						"method": "GET",
 						"header": [
 							{
 								"key": "Accept",
 								"value": "application/json"
 							}
-						],
-						"url": {
-							"raw": "http://127.0.0.1:8000/api/media?title=Demon",
-							"protocol": "http",
-							"host": [
-								"127",
-								"0",
-								"0",
-								"1"
-							],
-							"port": "8000",
-							"path": [
-								"api",
-								"media"
-							],
-							"query": [
-								{
-									"key": "title",
-									"value": "Demon"
-								}
-							]
-						}
-					},
-					"response": []
+						]
+					}
 				},
 				{
-					"name": "GET - Filter Media Berdasarkan Genre (Query Filter)",
+					"name": "3. GET - Filter Berdasarkan Genre",
 					"request": {
+						"url": "http://127.0.0.1:8000/api/media?genre=Action",
 						"method": "GET",
 						"header": [
 							{
 								"key": "Accept",
 								"value": "application/json"
 							}
-						],
-						"url": {
-							"raw": "http://127.0.0.1:8000/api/media?genre=Action",
-							"protocol": "http",
-							"host": [
-								"127",
-								"0",
-								"0",
-								"1"
-							],
-							"port": "8000",
-							"path": [
-								"api",
-								"media"
-							],
-							"query": [
-								{
-									"key": "genre",
-									"value": "Action"
-								}
-							]
-						}
-					},
-					"response": []
+						]
+					}
 				},
 				{
-					"name": "POST - Tambah Media Baru (Happy Path: 201 Created)",
+					"name": "4. POST - Tambah Media Baru (Happy Path: 201)",
 					"request": {
+						"url": "http://127.0.0.1:8000/api/media",
 						"method": "POST",
 						"header": [
 							{
@@ -121,29 +64,14 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"title\": \"Jujutsu Kaisen\",\n    \"type\": \"Anime\",\n    \"genre\": \"Dark Fantasy Action\",\n    \"release_year\": 2020,\n    \"rating\": 8.6,\n    \"creator\": \"MAPPA\",\n    \"status\": \"Completed\"\n}"
-						},
-						"url": {
-							"raw": "http://127.0.0.1:8000/api/media",
-							"protocol": "http",
-							"host": [
-								"127",
-								"0",
-								"0",
-								"1"
-							],
-							"port": "8000",
-							"path": [
-								"api",
-								"media"
-							]
+							"raw": "{\n  \"title\": \"Jujutsu Kaisen\",\n  \"type\": \"Anime\",\n  \"genre\": \"Action\",\n  \"release_year\": 2020,\n  \"rating\": 8.6,\n  \"creator\": \"MAPPA\",\n  \"status\": \"Completed\"\n}"
 						}
-					},
-					"response": []
+					}
 				},
 				{
-					"name": "POST - Tambah Media Judul Kosong (Failure Path: 422 Error)",
+					"name": "5. POST - Judul Kosong (Failure Path: 422)",
 					"request": {
+						"url": "http://127.0.0.1:8000/api/media",
 						"method": "POST",
 						"header": [
 							{
@@ -157,29 +85,14 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"type\": \"Anime\",\n    \"genre\": \"Action\",\n    \"release_year\": 2024,\n    \"rating\": 8.5\n}"
-						},
-						"url": {
-							"raw": "http://127.0.0.1:8000/api/media",
-							"protocol": "http",
-							"host": [
-								"127",
-								"0",
-								"0",
-								"1"
-							],
-							"port": "8000",
-							"path": [
-								"api",
-								"media"
-							]
+							"raw": "{\n  \"type\": \"Anime\",\n  \"genre\": \"Action\",\n  \"release_year\": 2024,\n  \"rating\": 8.5\n}"
 						}
-					},
-					"response": []
+					}
 				},
 				{
-					"name": "POST - Tambah Media Judul Duplikat (Failure Path: 422 Error)",
+					"name": "6. POST - Judul Duplikat (Failure Path: 422)",
 					"request": {
+						"url": "http://127.0.0.1:8000/api/media",
 						"method": "POST",
 						"header": [
 							{
@@ -193,87 +106,40 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"title\": \"Steins;Gate\",\n    \"type\": \"Anime\",\n    \"genre\": \"Sci-Fi\",\n    \"release_year\": 2011,\n    \"rating\": 9.1\n}"
-						},
-						"url": {
-							"raw": "http://127.0.0.1:8000/api/media",
-							"protocol": "http",
-							"host": [
-								"127",
-								"0",
-								"0",
-								"1"
-							],
-							"port": "8000",
-							"path": [
-								"api",
-								"media"
-							]
+							"raw": "{\n  \"title\": \"Steins;Gate\",\n  \"type\": \"Anime\",\n  \"genre\": \"Sci-Fi\",\n  \"release_year\": 2011,\n  \"rating\": 9.1\n}"
 						}
-					},
-					"response": []
+					}
 				},
 				{
-					"name": "GET - Detail Media & Pengguna Pengoleksi (Show: 200 OK)",
+					"name": "7. GET - Detail Media & Kolektor (Show: 200)",
 					"request": {
+						"url": "http://127.0.0.1:8000/api/media/1",
 						"method": "GET",
 						"header": [
 							{
 								"key": "Accept",
 								"value": "application/json"
 							}
-						],
-						"url": {
-							"raw": "http://127.0.0.1:8000/api/media/1",
-							"protocol": "http",
-							"host": [
-								"127",
-								"0",
-								"0",
-								"1"
-							],
-							"port": "8000",
-							"path": [
-								"api",
-								"media",
-								"1"
-							]
-						}
-					},
-					"response": []
+						]
+					}
 				},
 				{
-					"name": "GET - Detail Media Tidak Ditemukan (Failure Path: 404 Not Found)",
+					"name": "8. GET - Media Tidak Ada (Failure Path: 404)",
 					"request": {
+						"url": "http://127.0.0.1:8000/api/media/9999",
 						"method": "GET",
 						"header": [
 							{
 								"key": "Accept",
 								"value": "application/json"
 							}
-						],
-						"url": {
-							"raw": "http://127.0.0.1:8000/api/media/9999",
-							"protocol": "http",
-							"host": [
-								"127",
-								"0",
-								"0",
-								"1"
-							],
-							"port": "8000",
-							"path": [
-								"api",
-								"media",
-								"9999"
-							]
-						}
-					},
-					"response": []
+						]
+					}
 				},
 				{
-					"name": "PATCH - Perbarui Rating & Status Media (Happy Path: 200 OK)",
+					"name": "9. PATCH - Perbarui Rating Media (Happy Path: 200)",
 					"request": {
+						"url": "http://127.0.0.1:8000/api/media/1",
 						"method": "PATCH",
 						"header": [
 							{
@@ -287,151 +153,71 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"rating\": 9.5,\n    \"status\": \"Masterpiece\"\n}"
-						},
-						"url": {
-							"raw": "http://127.0.0.1:8000/api/media/1",
-							"protocol": "http",
-							"host": [
-								"127",
-								"0",
-								"0",
-								"1"
-							],
-							"port": "8000",
-							"path": [
-								"api",
-								"media",
-								"1"
-							]
+							"raw": "{\n  \"rating\": 9.5,\n  \"status\": \"Masterpiece\"\n}"
 						}
-					},
-					"response": []
+					}
 				},
 				{
-					"name": "DELETE - Hapus Media (Happy Path: 200 OK)",
+					"name": "10. DELETE - Hapus Media (Happy Path: 200)",
 					"request": {
+						"url": "http://127.0.0.1:8000/api/media/9",
 						"method": "DELETE",
 						"header": [
 							{
 								"key": "Accept",
 								"value": "application/json"
 							}
-						],
-						"url": {
-							"raw": "http://127.0.0.1:8000/api/media/9",
-							"protocol": "http",
-							"host": [
-								"127",
-								"0",
-								"0",
-								"1"
-							],
-							"port": "8000",
-							"path": [
-								"api",
-								"media",
-								"9"
-							]
-						}
-					},
-					"response": []
+						]
+					}
 				}
 			]
 		},
 		{
-			"name": "2. Pengguna & Koleksi (Custom Action Many-to-Many)",
+			"name": "2. Pengguna & Koleksi (Custom Action)",
 			"item": [
 				{
-					"name": "GET - Tampilkan Seluruh Pengguna & Koleksinya",
+					"name": "1. GET - Tampilkan Seluruh Pengguna",
 					"request": {
+						"url": "http://127.0.0.1:8000/api/users",
 						"method": "GET",
 						"header": [
 							{
 								"key": "Accept",
 								"value": "application/json"
 							}
-						],
-						"url": {
-							"raw": "http://127.0.0.1:8000/api/users",
-							"protocol": "http",
-							"host": [
-								"127",
-								"0",
-								"0",
-								"1"
-							],
-							"port": "8000",
-							"path": [
-								"api",
-								"users"
-							]
-						}
-					},
-					"response": []
+						]
+					}
 				},
 				{
-					"name": "GET - Detail Pengguna Tertentu (Show: 200 OK)",
+					"name": "2. GET - Detail Pengguna & Koleksinya",
 					"request": {
+						"url": "http://127.0.0.1:8000/api/users/1",
 						"method": "GET",
 						"header": [
 							{
 								"key": "Accept",
 								"value": "application/json"
 							}
-						],
-						"url": {
-							"raw": "http://127.0.0.1:8000/api/users/1",
-							"protocol": "http",
-							"host": [
-								"127",
-								"0",
-								"0",
-								"1"
-							],
-							"port": "8000",
-							"path": [
-								"api",
-								"users",
-								"1"
-							]
-						}
-					},
-					"response": []
+						]
+					}
 				},
 				{
-					"name": "GET - Tampilkan Koleksi Pengguna Tertentu",
+					"name": "3. GET - Tampilkan Koleksi Pengguna Tertentu",
 					"request": {
+						"url": "http://127.0.0.1:8000/api/users/1/collection",
 						"method": "GET",
 						"header": [
 							{
 								"key": "Accept",
 								"value": "application/json"
 							}
-						],
-						"url": {
-							"raw": "http://127.0.0.1:8000/api/users/1/collection",
-							"protocol": "http",
-							"host": [
-								"127",
-								"0",
-								"0",
-								"1"
-							],
-							"port": "8000",
-							"path": [
-								"api",
-								"users",
-								"1",
-								"collection"
-							]
-						}
-					},
-					"response": []
+						]
+					}
 				},
 				{
-					"name": "POST - Tambah Media ke Koleksi Pengguna (Happy Path: 201 Created)",
+					"name": "4. POST - Tambah Media ke Koleksi (Happy Path: 201)",
 					"request": {
+						"url": "http://127.0.0.1:8000/api/users/2/collection",
 						"method": "POST",
 						"header": [
 							{
@@ -445,31 +231,14 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"media_id\": 4\n}"
-						},
-						"url": {
-							"raw": "http://127.0.0.1:8000/api/users/2/collection",
-							"protocol": "http",
-							"host": [
-								"127",
-								"0",
-								"0",
-								"1"
-							],
-							"port": "8000",
-							"path": [
-								"api",
-								"users",
-								"2",
-								"collection"
-							]
+							"raw": "{\n  \"media_id\": 4\n}"
 						}
-					},
-					"response": []
+					}
 				},
 				{
-					"name": "POST - Tambah Media Sama Dua Kali (Failure Path: 422 Duplicate Error)",
+					"name": "5. POST - Tambah Duplikat ke Koleksi (Failure Path: 422)",
 					"request": {
+						"url": "http://127.0.0.1:8000/api/users/1/collection",
 						"method": "POST",
 						"header": [
 							{
@@ -483,127 +252,35 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"media_id\": 1\n}"
-						},
-						"url": {
-							"raw": "http://127.0.0.1:8000/api/users/1/collection",
-							"protocol": "http",
-							"host": [
-								"127",
-								"0",
-								"0",
-								"1"
-							],
-							"port": "8000",
-							"path": [
-								"api",
-								"users",
-								"1",
-								"collection"
-							]
+							"raw": "{\n  \"media_id\": 1\n}"
 						}
-					},
-					"response": []
+					}
 				},
 				{
-					"name": "POST - Tambah Media ID Tidak Valid (Failure Path: 422 Error)",
+					"name": "6. DELETE - Hapus Media dari Koleksi (Happy Path: 200)",
 					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Accept",
-								"value": "application/json"
-							},
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"media_id\": 9999\n}"
-						},
-						"url": {
-							"raw": "http://127.0.0.1:8000/api/users/1/collection",
-							"protocol": "http",
-							"host": [
-								"127",
-								"0",
-								"0",
-								"1"
-							],
-							"port": "8000",
-							"path": [
-								"api",
-								"users",
-								"1",
-								"collection"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "DELETE - Hapus Media dari Koleksi Pengguna (Happy Path: 200 OK)",
-					"request": {
+						"url": "http://127.0.0.1:8000/api/users/2/collection/5",
 						"method": "DELETE",
 						"header": [
 							{
 								"key": "Accept",
 								"value": "application/json"
 							}
-						],
-						"url": {
-							"raw": "http://127.0.0.1:8000/api/users/2/collection/5",
-							"protocol": "http",
-							"host": [
-								"127",
-								"0",
-								"0",
-								"1"
-							],
-							"port": "8000",
-							"path": [
-								"api",
-								"users",
-								"2",
-								"collection",
-								"5"
-							]
-						}
-					},
-					"response": []
+						]
+					}
 				},
 				{
-					"name": "DELETE - Hapus Media Tidak Ada di Koleksi (Failure Path: 404 Not Found)",
+					"name": "7. DELETE - Hapus Media Tidak Ada di Koleksi (Failure Path: 404)",
 					"request": {
+						"url": "http://127.0.0.1:8000/api/users/2/collection/1",
 						"method": "DELETE",
 						"header": [
 							{
 								"key": "Accept",
 								"value": "application/json"
 							}
-						],
-						"url": {
-							"raw": "http://127.0.0.1:8000/api/users/2/collection/1",
-							"protocol": "http",
-							"host": [
-								"127",
-								"0",
-								"0",
-								"1"
-							],
-							"port": "8000",
-							"path": [
-								"api",
-								"users",
-								"2",
-								"collection",
-								"1"
-							]
-						}
-					},
-					"response": []
+						]
+					}
 				}
 			]
 		}
