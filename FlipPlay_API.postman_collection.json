@@ -1,17 +1,10 @@
 {
 	"info": {
-		"_postman_id": "f11pp14y-modu14-rest-api-collection",
-		"name": "FlipPlay REST API - Modul 4 Pemrograman Web",
-		"description": "Postman Collection pengujian lengkap REST API FlipPlay (Laravel 12) untuk Demo Modul 4. Mencakup seluruh skenario Happy Path dan Failure Path (Form Request Validation 422, Relasi Many-to-Many Attach/Detach, CRUD Media, Query Filter).",
+		"_postman_id": "c3a8d9e2-4f1b-47e5-9c20-a8d6b4129e71",
+		"name": "FlipPlay REST API - Modul 4",
+		"description": "Postman Collection pengujian lengkap REST API FlipPlay (Laravel 12) untuk Demo Modul 4. Mencakup seluruh skenario Happy Path dan Failure Path.",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
-	"variable": [
-		{
-			"key": "base_url",
-			"value": "http://127.0.0.1:8000/api",
-			"type": "string"
-		}
-	],
 	"item": [
 		{
 			"name": "1. Media (CRUD Standar)",
@@ -23,20 +16,24 @@
 						"header": [
 							{
 								"key": "Accept",
-								"value": "application/json",
-								"type": "text"
+								"value": "application/json"
 							}
 						],
 						"url": {
-							"raw": "{{base_url}}/media",
+							"raw": "http://127.0.0.1:8000/api/media",
+							"protocol": "http",
 							"host": [
-								"{{base_url}}"
+								"127",
+								"0",
+								"0",
+								"1"
 							],
+							"port": "8000",
 							"path": [
+								"api",
 								"media"
 							]
-						},
-						"description": "Menampilkan seluruh media yang tersedia di FlipPlay dengan paginasi dan format API Resource standar."
+						}
 					},
 					"response": []
 				},
@@ -47,16 +44,21 @@
 						"header": [
 							{
 								"key": "Accept",
-								"value": "application/json",
-								"type": "text"
+								"value": "application/json"
 							}
 						],
 						"url": {
-							"raw": "{{base_url}}/media?title=Demon",
+							"raw": "http://127.0.0.1:8000/api/media?title=Demon",
+							"protocol": "http",
 							"host": [
-								"{{base_url}}"
+								"127",
+								"0",
+								"0",
+								"1"
 							],
+							"port": "8000",
 							"path": [
+								"api",
 								"media"
 							],
 							"query": [
@@ -65,8 +67,7 @@
 									"value": "Demon"
 								}
 							]
-						},
-						"description": "Filter pencarian judul media (misal: 'Demon'). Memenuhi alur demo: 'Mencari media berdasarkan judul (query filter pada endpoint index)'."
+						}
 					},
 					"response": []
 				},
@@ -77,16 +78,21 @@
 						"header": [
 							{
 								"key": "Accept",
-								"value": "application/json",
-								"type": "text"
+								"value": "application/json"
 							}
 						],
 						"url": {
-							"raw": "{{base_url}}/media?genre=Action",
+							"raw": "http://127.0.0.1:8000/api/media?genre=Action",
+							"protocol": "http",
 							"host": [
-								"{{base_url}}"
+								"127",
+								"0",
+								"0",
+								"1"
 							],
+							"port": "8000",
 							"path": [
+								"api",
 								"media"
 							],
 							"query": [
@@ -95,8 +101,7 @@
 									"value": "Action"
 								}
 							]
-						},
-						"description": "Filter pencarian media berdasarkan genre 'Action'."
+						}
 					},
 					"response": []
 				},
@@ -107,13 +112,11 @@
 						"header": [
 							{
 								"key": "Accept",
-								"value": "application/json",
-								"type": "text"
+								"value": "application/json"
 							},
 							{
 								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
+								"value": "application/json"
 							}
 						],
 						"body": {
@@ -121,32 +124,35 @@
 							"raw": "{\n    \"title\": \"Jujutsu Kaisen\",\n    \"type\": \"Anime\",\n    \"genre\": \"Dark Fantasy Action\",\n    \"release_year\": 2020,\n    \"rating\": 8.6,\n    \"creator\": \"MAPPA\",\n    \"status\": \"Completed\"\n}"
 						},
 						"url": {
-							"raw": "{{base_url}}/media",
+							"raw": "http://127.0.0.1:8000/api/media",
+							"protocol": "http",
 							"host": [
-								"{{base_url}}"
+								"127",
+								"0",
+								"0",
+								"1"
 							],
+							"port": "8000",
 							"path": [
+								"api",
 								"media"
 							]
-						},
-						"description": "Menambahkan media baru ke dalam sistem FlipPlay. Menghasilkan response status 201 Created."
+						}
 					},
 					"response": []
 				},
 				{
-					"name": "POST - Tambah Media Judul Kosong (Failure Path: 422 Validation Error)",
+					"name": "POST - Tambah Media Judul Kosong (Failure Path: 422 Error)",
 					"request": {
 						"method": "POST",
 						"header": [
 							{
 								"key": "Accept",
-								"value": "application/json",
-								"type": "text"
+								"value": "application/json"
 							},
 							{
 								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
+								"value": "application/json"
 							}
 						],
 						"body": {
@@ -154,32 +160,35 @@
 							"raw": "{\n    \"type\": \"Anime\",\n    \"genre\": \"Action\",\n    \"release_year\": 2024,\n    \"rating\": 8.5\n}"
 						},
 						"url": {
-							"raw": "{{base_url}}/media",
+							"raw": "http://127.0.0.1:8000/api/media",
+							"protocol": "http",
 							"host": [
-								"{{base_url}}"
+								"127",
+								"0",
+								"0",
+								"1"
 							],
+							"port": "8000",
 							"path": [
+								"api",
 								"media"
 							]
-						},
-						"description": "Uji validasi ketika judul dikosongkan. Menghasilkan respons HTTP 422 Unprocessable Content dengan pesan error 'Judul media wajib diisi.'."
+						}
 					},
 					"response": []
 				},
 				{
-					"name": "POST - Tambah Media Judul Duplikat (Failure Path: 422 Validation Error)",
+					"name": "POST - Tambah Media Judul Duplikat (Failure Path: 422 Error)",
 					"request": {
 						"method": "POST",
 						"header": [
 							{
 								"key": "Accept",
-								"value": "application/json",
-								"type": "text"
+								"value": "application/json"
 							},
 							{
 								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
+								"value": "application/json"
 							}
 						],
 						"body": {
@@ -187,15 +196,20 @@
 							"raw": "{\n    \"title\": \"Steins;Gate\",\n    \"type\": \"Anime\",\n    \"genre\": \"Sci-Fi\",\n    \"release_year\": 2011,\n    \"rating\": 9.1\n}"
 						},
 						"url": {
-							"raw": "{{base_url}}/media",
+							"raw": "http://127.0.0.1:8000/api/media",
+							"protocol": "http",
 							"host": [
-								"{{base_url}}"
+								"127",
+								"0",
+								"0",
+								"1"
 							],
+							"port": "8000",
 							"path": [
+								"api",
 								"media"
 							]
-						},
-						"description": "Uji validasi saat menambahkan media dengan judul yang sudah ada di database. Menghasilkan HTTP 422 Unprocessable Content dengan pesan 'Judul media sudah terdaftar di sistem.'."
+						}
 					},
 					"response": []
 				},
@@ -206,21 +220,25 @@
 						"header": [
 							{
 								"key": "Accept",
-								"value": "application/json",
-								"type": "text"
+								"value": "application/json"
 							}
 						],
 						"url": {
-							"raw": "{{base_url}}/media/1",
+							"raw": "http://127.0.0.1:8000/api/media/1",
+							"protocol": "http",
 							"host": [
-								"{{base_url}}"
+								"127",
+								"0",
+								"0",
+								"1"
 							],
+							"port": "8000",
 							"path": [
+								"api",
 								"media",
 								"1"
 							]
-						},
-						"description": "Menampilkan detail satu media beserta relasi pengguna yang mengoleksinya (Eager loading whenLoaded). Status 200 OK."
+						}
 					},
 					"response": []
 				},
@@ -231,38 +249,40 @@
 						"header": [
 							{
 								"key": "Accept",
-								"value": "application/json",
-								"type": "text"
+								"value": "application/json"
 							}
 						],
 						"url": {
-							"raw": "{{base_url}}/media/9999",
+							"raw": "http://127.0.0.1:8000/api/media/9999",
+							"protocol": "http",
 							"host": [
-								"{{base_url}}"
+								"127",
+								"0",
+								"0",
+								"1"
 							],
+							"port": "8000",
 							"path": [
+								"api",
 								"media",
 								"9999"
 							]
-						},
-						"description": "Mengakses ID media yang tidak ada di sistem. Menghasilkan HTTP 404 Not Found."
+						}
 					},
 					"response": []
 				},
 				{
-					"name": "PATCH - Perbarui Rating/Status Media (Happy Path: 200 OK)",
+					"name": "PATCH - Perbarui Rating & Status Media (Happy Path: 200 OK)",
 					"request": {
 						"method": "PATCH",
 						"header": [
 							{
 								"key": "Accept",
-								"value": "application/json",
-								"type": "text"
+								"value": "application/json"
 							},
 							{
 								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
+								"value": "application/json"
 							}
 						],
 						"body": {
@@ -270,16 +290,21 @@
 							"raw": "{\n    \"rating\": 9.5,\n    \"status\": \"Masterpiece\"\n}"
 						},
 						"url": {
-							"raw": "{{base_url}}/media/1",
+							"raw": "http://127.0.0.1:8000/api/media/1",
+							"protocol": "http",
 							"host": [
-								"{{base_url}}"
+								"127",
+								"0",
+								"0",
+								"1"
 							],
+							"port": "8000",
 							"path": [
+								"api",
 								"media",
 								"1"
 							]
-						},
-						"description": "Memperbarui atribut media secara parsial (PATCH). Status 200 OK."
+						}
 					},
 					"response": []
 				},
@@ -290,21 +315,25 @@
 						"header": [
 							{
 								"key": "Accept",
-								"value": "application/json",
-								"type": "text"
+								"value": "application/json"
 							}
 						],
 						"url": {
-							"raw": "{{base_url}}/media/9",
+							"raw": "http://127.0.0.1:8000/api/media/9",
+							"protocol": "http",
 							"host": [
-								"{{base_url}}"
+								"127",
+								"0",
+								"0",
+								"1"
 							],
+							"port": "8000",
 							"path": [
+								"api",
 								"media",
 								"9"
 							]
-						},
-						"description": "Menghapus media dari sistem FlipPlay. Status 200 OK."
+						}
 					},
 					"response": []
 				}
@@ -320,45 +349,53 @@
 						"header": [
 							{
 								"key": "Accept",
-								"value": "application/json",
-								"type": "text"
+								"value": "application/json"
 							}
 						],
 						"url": {
-							"raw": "{{base_url}}/users",
+							"raw": "http://127.0.0.1:8000/api/users",
+							"protocol": "http",
 							"host": [
-								"{{base_url}}"
+								"127",
+								"0",
+								"0",
+								"1"
 							],
+							"port": "8000",
 							"path": [
+								"api",
 								"users"
 							]
-						},
-						"description": "Menampilkan seluruh user terdaftar beserta relasi koleksi medianya."
+						}
 					},
 					"response": []
 				},
 				{
-					"name": "GET - Detail Pengguna Tertentu (Show)",
+					"name": "GET - Detail Pengguna Tertentu (Show: 200 OK)",
 					"request": {
 						"method": "GET",
 						"header": [
 							{
 								"key": "Accept",
-								"value": "application/json",
-								"type": "text"
+								"value": "application/json"
 							}
 						],
 						"url": {
-							"raw": "{{base_url}}/users/1",
+							"raw": "http://127.0.0.1:8000/api/users/1",
+							"protocol": "http",
 							"host": [
-								"{{base_url}}"
+								"127",
+								"0",
+								"0",
+								"1"
 							],
+							"port": "8000",
 							"path": [
+								"api",
 								"users",
 								"1"
 							]
-						},
-						"description": "Menampilkan informasi profil user (misal: Aldi) dan seluruh koleksinya."
+						}
 					},
 					"response": []
 				},
@@ -369,22 +406,26 @@
 						"header": [
 							{
 								"key": "Accept",
-								"value": "application/json",
-								"type": "text"
+								"value": "application/json"
 							}
 						],
 						"url": {
-							"raw": "{{base_url}}/users/1/collection",
+							"raw": "http://127.0.0.1:8000/api/users/1/collection",
+							"protocol": "http",
 							"host": [
-								"{{base_url}}"
+								"127",
+								"0",
+								"0",
+								"1"
 							],
+							"port": "8000",
 							"path": [
+								"api",
 								"users",
 								"1",
 								"collection"
 							]
-						},
-						"description": "Endpoint khusus untuk menampilkan daftar media koleksi milik pengguna tertentu."
+						}
 					},
 					"response": []
 				},
@@ -395,13 +436,11 @@
 						"header": [
 							{
 								"key": "Accept",
-								"value": "application/json",
-								"type": "text"
+								"value": "application/json"
 							},
 							{
 								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
+								"value": "application/json"
 							}
 						],
 						"body": {
@@ -409,17 +448,22 @@
 							"raw": "{\n    \"media_id\": 4\n}"
 						},
 						"url": {
-							"raw": "{{base_url}}/users/2/collection",
+							"raw": "http://127.0.0.1:8000/api/users/2/collection",
+							"protocol": "http",
 							"host": [
-								"{{base_url}}"
+								"127",
+								"0",
+								"0",
+								"1"
 							],
+							"port": "8000",
 							"path": [
+								"api",
 								"users",
 								"2",
 								"collection"
 							]
-						},
-						"description": "Custom action: Menambahkan media ke koleksi pengguna (attach). Status 201 Created."
+						}
 					},
 					"response": []
 				},
@@ -430,13 +474,11 @@
 						"header": [
 							{
 								"key": "Accept",
-								"value": "application/json",
-								"type": "text"
+								"value": "application/json"
 							},
 							{
 								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
+								"value": "application/json"
 							}
 						],
 						"body": {
@@ -444,34 +486,37 @@
 							"raw": "{\n    \"media_id\": 1\n}"
 						},
 						"url": {
-							"raw": "{{base_url}}/users/1/collection",
+							"raw": "http://127.0.0.1:8000/api/users/1/collection",
+							"protocol": "http",
 							"host": [
-								"{{base_url}}"
+								"127",
+								"0",
+								"0",
+								"1"
 							],
+							"port": "8000",
 							"path": [
+								"api",
 								"users",
 								"1",
 								"collection"
 							]
-						},
-						"description": "Uji penanganan duplikasi: Menambahkan media yang sudah ada di koleksi pengguna yang sama. Menghasilkan HTTP 422 Unprocessable Content dengan pesan 'Media sudah ada di dalam koleksi pengguna'."
+						}
 					},
 					"response": []
 				},
 				{
-					"name": "POST - Tambah Media ID Tidak Valid (Failure Path: 422 Validation Error)",
+					"name": "POST - Tambah Media ID Tidak Valid (Failure Path: 422 Error)",
 					"request": {
 						"method": "POST",
 						"header": [
 							{
 								"key": "Accept",
-								"value": "application/json",
-								"type": "text"
+								"value": "application/json"
 							},
 							{
 								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
+								"value": "application/json"
 							}
 						],
 						"body": {
@@ -479,17 +524,22 @@
 							"raw": "{\n    \"media_id\": 9999\n}"
 						},
 						"url": {
-							"raw": "{{base_url}}/users/1/collection",
+							"raw": "http://127.0.0.1:8000/api/users/1/collection",
+							"protocol": "http",
 							"host": [
-								"{{base_url}}"
+								"127",
+								"0",
+								"0",
+								"1"
 							],
+							"port": "8000",
 							"path": [
+								"api",
 								"users",
 								"1",
 								"collection"
 							]
-						},
-						"description": "Uji validasi ID media yang tidak ada dalam database media. Menghasilkan HTTP 422 Unprocessable Content."
+						}
 					},
 					"response": []
 				},
@@ -500,50 +550,58 @@
 						"header": [
 							{
 								"key": "Accept",
-								"value": "application/json",
-								"type": "text"
+								"value": "application/json"
 							}
 						],
 						"url": {
-							"raw": "{{base_url}}/users/2/collection/5",
+							"raw": "http://127.0.0.1:8000/api/users/2/collection/5",
+							"protocol": "http",
 							"host": [
-								"{{base_url}}"
+								"127",
+								"0",
+								"0",
+								"1"
 							],
+							"port": "8000",
 							"path": [
+								"api",
 								"users",
 								"2",
 								"collection",
 								"5"
 							]
-						},
-						"description": "Custom action: Menghapus media dari koleksi pengguna (detach). Status 200 OK."
+						}
 					},
 					"response": []
 				},
 				{
-					"name": "DELETE - Hapus Media yang Tidak Ada di Koleksi (Failure Path: 404 Not Found)",
+					"name": "DELETE - Hapus Media Tidak Ada di Koleksi (Failure Path: 404 Not Found)",
 					"request": {
 						"method": "DELETE",
 						"header": [
 							{
 								"key": "Accept",
-								"value": "application/json",
-								"type": "text"
+								"value": "application/json"
 							}
 						],
 						"url": {
-							"raw": "{{base_url}}/users/2/collection/1",
+							"raw": "http://127.0.0.1:8000/api/users/2/collection/1",
+							"protocol": "http",
 							"host": [
-								"{{base_url}}"
+								"127",
+								"0",
+								"0",
+								"1"
 							],
+							"port": "8000",
 							"path": [
+								"api",
 								"users",
 								"2",
 								"collection",
 								"1"
 							]
-						},
-						"description": "Mencoba menghapus media yang belum pernah dikoleksi oleh pengguna terkait. Menghasilkan HTTP 404 Not Found dengan pesan 'Media tidak ditemukan di dalam koleksi pengguna'."
+						}
 					},
 					"response": []
 				}
