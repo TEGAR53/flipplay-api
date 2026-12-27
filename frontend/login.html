@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — FlipPlay</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="login">
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-mark" aria-hidden="true">&#9654;</span>
+                <span>FlipPlay</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Navigasi utama">
+                <a class="nav-link" href="index.html">Katalog</a>
+                <a class="nav-link creator-link" id="nav-creator-studio" href="creator-studio.html" hidden>Creator Studio</a>
+            </nav>
+
+            <div class="nav-actions">
+                <div id="nav-guest-actions" class="nav-actions">
+                    <a class="btn btn-ghost btn-sm" href="login.html">Login</a>
+                    <a class="btn btn-primary btn-sm" href="register.html">Register</a>
+                </div>
+                <div id="nav-user-actions" class="nav-actions" hidden>
+                    <span class="user-pill">
+                        <span id="nav-user-name">User</span>
+                        <span id="nav-user-role" class="role-badge role-user">user</span>
+                    </span>
+                    <button type="button" id="btn-logout" class="btn btn-secondary btn-sm">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="auth-wrapper">
+        <section class="auth-card" aria-labelledby="login-heading">
+            <h1 id="login-heading">Masuk ke FlipPlay</h1>
+            <p class="auth-desc">Gunakan akun Anda untuk mengelola koleksi media atau mengakses Creator Studio.</p>
+
+            <div id="auth-banner" class="alert" role="alert" hidden></div>
+
+            <form id="login-form" novalidate>
+                <div class="form-group">
+                    <label for="email">Email <span class="required-mark">*</span></label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        class="form-control"
+                        placeholder="contoh@flipplay.id"
+                        autocomplete="email"
+                        required
+                    >
+                    <span class="field-error" data-error-for="email"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password <span class="required-mark">*</span></label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        class="form-control"
+                        placeholder="Masukkan password"
+                        autocomplete="current-password"
+                        required
+                    >
+                    <span class="field-error" data-error-for="password"></span>
+                </div>
+
+                <button type="submit" id="btn-login-submit" class="btn btn-primary btn-block">
+                    Masuk
+                </button>
+            </form>
+
+            <div class="demo-accounts">
+                <div class="demo-accounts-title">Akun Demo (DatabaseSeeder)</div>
+                <div class="demo-account-row">
+                    <div>
+                        <strong>Creator:</strong> <code>creator@flipplay.id</code> / <code>password123</code>
+                    </div>
+                    <button
+                        type="button"
+                        class="btn btn-ghost btn-sm"
+                        data-fill-email="creator@flipplay.id"
+                        data-fill-password="password123"
+                    >
+                        Isi
+                    </button>
+                </div>
+                <div class="demo-account-row">
+                    <div>
+                        <strong>User:</strong> <code>aldi@flipplay.id</code> / <code>password123</code>
+                    </div>
+                    <button
+                        type="button"
+                        class="btn btn-ghost btn-sm"
+                        data-fill-email="aldi@flipplay.id"
+                        data-fill-password="password123"
+                    >
+                        Isi
+                    </button>
+                </div>
+            </div>
+
+            <p class="auth-footer">
+                Belum punya akun? <a href="register.html">Daftar sekarang</a>
+            </p>
+        </section>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

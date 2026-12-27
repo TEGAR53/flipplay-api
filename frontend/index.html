@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlipPlay — Katalog Anime, Manga &amp; Novel</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-mark" aria-hidden="true">&#9654;</span>
+                <span>FlipPlay</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Navigasi utama">
+                <a class="nav-link active" id="nav-catalog" href="index.html">Katalog</a>
+                <a class="nav-link" id="nav-my-collection" href="#koleksi" hidden>Koleksi Saya</a>
+                <a class="nav-link creator-link" id="nav-creator-studio" href="creator-studio.html" hidden>Creator Studio</a>
+            </nav>
+
+            <div class="nav-actions">
+                <div id="nav-guest-actions" class="nav-actions">
+                    <a class="btn btn-ghost btn-sm" href="login.html">Login</a>
+                    <a class="btn btn-primary btn-sm" href="register.html">Register</a>
+                </div>
+                <div id="nav-user-actions" class="nav-actions" hidden>
+                    <span class="user-pill">
+                        <span id="nav-user-name">User</span>
+                        <span id="nav-user-role" class="role-badge role-user">user</span>
+                    </span>
+                    <button type="button" id="btn-logout" class="btn btn-secondary btn-sm">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div>
+                <h1>Jelajahi Dunia FlipPlay</h1>
+                <p>Platform library &amp; streaming media Anime, Manga, dan Novel. Terhubung langsung dengan Laravel REST API, autentikasi JWT, RBAC, dan Creator Studio.</p>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-chip">
+                    <div class="stat-value" id="stat-total-media">-</div>
+                    <div class="stat-label">Total Konten</div>
+                </div>
+                <div class="stat-chip">
+                    <div class="stat-value" id="stat-page-info">-</div>
+                    <div class="stat-label">Halaman</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <div>
+                    <h2 class="panel-title" id="catalog-heading">Katalog Media</h2>
+                    <p class="panel-subtitle" id="catalog-subtitle">Konten terbaru yang diunggah dari Creator Studio otomatis tampil di urutan pertama.</p>
+                </div>
+                <div class="nav-actions">
+                    <button type="button" id="btn-tab-catalog" class="btn btn-primary btn-sm">Semua Katalog</button>
+                    <button type="button" id="btn-tab-collection" class="btn btn-secondary btn-sm" hidden>
+                        Koleksi Saya (<span id="collection-count">0</span>)
+                    </button>
+                    <button type="button" id="btn-refresh-media" class="btn btn-ghost btn-sm">Muat Ulang</button>
+                </div>
+            </div>
+
+            <form id="filter-form" class="filter-bar">
+                <input
+                    type="search"
+                    id="filter-title"
+                    name="title"
+                    class="form-control"
+                    placeholder="Cari judul media..."
+                >
+                <select id="filter-type" name="type" class="form-control">
+                    <option value="">Semua Tipe</option>
+                    <option value="Anime">Anime</option>
+                    <option value="Manga">Manga</option>
+                    <option value="Novel">Novel</option>
+                </select>
+                <input
+                    type="text"
+                    id="filter-genre"
+                    name="genre"
+                    class="form-control"
+                    placeholder="Filter genre (mis: Sci-Fi)"
+                >
+                <button type="submit" id="btn-filter-submit" class="btn btn-primary">Terapkan</button>
+                <button type="button" id="btn-filter-reset" class="btn btn-ghost">Reset</button>
+            </form>
+
+            <div id="catalog-banner" class="alert" role="alert" hidden></div>
+
+            <div id="catalog-loading" class="loading-state" hidden>
+                <span class="spinner" aria-hidden="true"></span>
+                <span>Memuat katalog FlipPlay dari API...</span>
+            </div>
+
+            <div id="catalog-empty" class="empty-state" hidden>
+                <p>Tidak ada konten media yang cocok dengan pencarian Anda.</p>
+            </div>
+
+            <div id="media-grid" class="media-grid"></div>
+
+            <div id="pagination" class="pagination" aria-label="Navigasi halaman katalog"></div>
+        </section>
+    </main>
+
+    <!-- Modal Detail Media -->
+    <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <div>
+                    <h2 id="detail-title" class="panel-title">Detail Media</h2>
+                    <p id="detail-subtitle" class="panel-subtitle"></p>
+                </div>
+                <button type="button" id="btn-close-detail" class="modal-close" aria-label="Tutup modal">&times;</button>
+            </div>
+            <div id="detail-content"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        FlipPlay &copy; 2026 — Demo Modul 6 Pemrograman Web (Integrasi Frontend, JWT, RBAC &amp; File Upload)
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>
