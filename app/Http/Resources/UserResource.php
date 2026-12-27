@@ -14,6 +14,7 @@ class UserResource extends JsonResource
             'username'         => $this->username,
             'name'             => $this->name,
             'email'            => $this->email,
+            'role'             => $this->role ?? 'user',
             'plan'             => $this->plan,
             'created_at'       => $this->created_at?->toISOString(),
             'total_collection' => $this->whenLoaded('media', fn() => $this->media->count()),

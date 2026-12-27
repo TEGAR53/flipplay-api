@@ -21,6 +21,7 @@ class StoreMediaRequest extends FormRequest
             'rating'       => 'required|numeric|between:0,10',
             'creator'      => 'nullable|string|max:255',
             'status'       => 'nullable|string|max:50',
+            'thumbnail'    => 'nullable|file|image|mimes:jpg,jpeg,png,webp|max:2048',
         ];
     }
 
@@ -39,6 +40,10 @@ class StoreMediaRequest extends FormRequest
             'rating.required'       => 'Rating media wajib diisi.',
             'rating.numeric'        => 'Rating harus berupa angka desimal.',
             'rating.between'        => 'Rating harus berada di antara rentang 0.0 sampai 10.0.',
+            'thumbnail.file'        => 'Thumbnail harus berupa file yang valid.',
+            'thumbnail.image'       => 'File thumbnail harus berupa gambar.',
+            'thumbnail.mimes'       => 'Format thumbnail harus berupa jpg, jpeg, png, atau webp.',
+            'thumbnail.max'         => 'Ukuran file thumbnail maksimal adalah 2MB (2048 KB).',
         ];
     }
 }

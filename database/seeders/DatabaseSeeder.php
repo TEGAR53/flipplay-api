@@ -10,21 +10,36 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        $creator = User::updateOrCreate(
+            ['username' => 'creator_fp'],
+            [
+                'name'     => 'FlipPlay Creator',
+                'email'    => 'creator@flipplay.id',
+                'plan'     => 'Premium',
+                'role'     => User::ROLE_CREATOR,
+                'password' => 'password123',
+            ]
+        );
+
         $aldi = User::updateOrCreate(
             ['username' => 'aldi_fp'],
             [
-                'name'  => 'Aldi Pratama',
-                'email' => 'aldi@flipplay.id',
-                'plan'  => 'Premium',
+                'name'     => 'Aldi Pratama',
+                'email'    => 'aldi@flipplay.id',
+                'plan'     => 'Premium',
+                'role'     => User::ROLE_USER,
+                'password' => 'password123',
             ]
         );
 
         $sari = User::updateOrCreate(
             ['username' => 'sari_fp'],
             [
-                'name'  => 'Sari Indah',
-                'email' => 'sari@flipplay.id',
-                'plan'  => 'Free',
+                'name'     => 'Sari Indah',
+                'email'    => 'sari@flipplay.id',
+                'plan'     => 'Free',
+                'role'     => User::ROLE_USER,
+                'password' => 'password123',
             ]
         );
 
@@ -114,6 +129,7 @@ class DatabaseSeeder extends Seeder
 
         $createdMedia = [];
         foreach ($mediaData as $data) {
+            $data['user_id'] = $creator->id;
             $createdMedia[$data['title']] = Media::updateOrCreate(
                 ['title' => $data['title']],
                 $data

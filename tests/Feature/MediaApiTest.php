@@ -5,15 +5,18 @@ namespace Tests\Feature;
 use App\Models\Media;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPOpenSourceSaver\JWTAuth\Facades\JWTAuth;
 use Tests\TestCase;
 
 class MediaApiTest extends TestCase
 {
     use RefreshDatabase;
 
-    protected function setUp(): void
+    private function creatorToken(): string
     {
-        parent::setUp();
+        $creator = User::factory()->creator()->create();
+
+        return JWTAuth::fromUser($creator);
     }
 
     public function test_can_list_all_media(): void
@@ -33,7 +36,7 @@ class MediaApiTest extends TestCase
         $response->assertStatus(200)
                  ->assertJsonStructure([
                      'data' => [
-                         '*' => ['id', 'title', 'type', 'genre', 'release_year', 'rating', 'creator', 'status']
+                         '*' => ['id', 'title', 'type', 'genre', 'release_year', 'rating', 'creator', 'status', 'thumbnail_url']
                      ],
                      'links',
                      'meta',
@@ -76,7 +79,8 @@ class MediaApiTest extends TestCase
             'status'       => 'Completed',
         ];
 
-        $response = $this->postJson('/api/media', $payload);
+        $response = $this->withToken($this->creatorToken())
+                         ->postJson('/api/creator-studio/media', $payload);
 
         $response->assertStatus(201)
                  ->assertJsonPath('data.title', 'Chainsaw Man')
@@ -94,7 +98,8 @@ class MediaApiTest extends TestCase
             'rating'       => 8.5,
         ];
 
-        $response = $this->postJson('/api/media', $payload);
+        $response = $this->withToken($this->creatorToken())
+                         ->postJson('/api/creator-studio/media', $payload);
 
         $response->assertStatus(422)
                  ->assertJsonValidationErrors(['title'])
@@ -119,7 +124,8 @@ class MediaApiTest extends TestCase
             'rating'       => 9.0,
         ];
 
-        $response = $this->postJson('/api/media', $payload);
+        $response = $this->withToken($this->creatorToken())
+                         ->postJson('/api/creator-studio/media', $payload);
 
         $response->assertStatus(422)
                  ->assertJsonValidationErrors(['title'])
@@ -163,10 +169,11 @@ class MediaApiTest extends TestCase
             'rating'       => 8.4,
         ]);
 
-        $response = $this->patchJson("/api/media/{$media->id}", [
-            'rating' => 8.9,
-            'status' => 'Completed',
-        ]);
+        $response = $this->withToken($this->creatorToken())
+                         ->patchJson("/api/creator-studio/media/{$media->id}", [
+                             'rating' => 8.9,
+                             'status' => 'Completed',
+                         ]);
 
         $response->assertStatus(200)
                  ->assertJsonPath('data.rating', 8.9)
@@ -188,7 +195,8 @@ class MediaApiTest extends TestCase
             'rating'       => 7.0,
         ]);
 
-        $response = $this->deleteJson("/api/media/{$media->id}");
+        $response = $this->withToken($this->creatorToken())
+                         ->deleteJson("/api/creator-studio/media/{$media->id}");
 
         $response->assertStatus(200)
                  ->assertJsonPath('message', 'Media berhasil dihapus dari sistem FlipPlay');

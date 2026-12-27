@@ -1,285 +1,812 @@
 {
 	"info": {
-		"name": "FlipPlay REST API",
-		"description": "Demo Modul 4 Pemrograman Web - FlipPlay REST API Laravel 12",
-		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json"
+		"name": "FlipPlay REST API - Modul 5 (JWT, RBAC, Creator Studio & Upload)",
+		"description": "Demo Modul 5 Pemrograman Web - FlipPlay REST API Laravel 12 dengan JWT Auth, RBAC (user & creator), Creator Studio CRUD, dan Public File Upload.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://127.0.0.1:8000/api",
+			"type": "string"
+		},
+		{
+			"key": "user_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "creator_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "created_media_id",
+			"value": "10",
+			"type": "string"
+		}
+	],
 	"item": [
 		{
-			"name": "1. Media (CRUD Standar)",
+			"name": "1. Autentikasi JWT (/api/auth)",
 			"item": [
 				{
-					"name": "1. GET - Tampilkan Semua Media",
-					"request": {
-						"url": "http://127.0.0.1:8000/api/media",
-						"method": "GET",
-						"header": [
-							{
-								"key": "Accept",
-								"value": "application/json"
+					"name": "1. POST - Register User Baru (Happy Path: 201)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+									"const json = pm.response.json();",
+									"pm.test('Role otomatis user', () => pm.expect(json.user.role).to.eql('user'));",
+									"if (json.access_token) { pm.collectionVariables.set('user_token', json.access_token); }"
+								],
+								"type": "text/javascript"
 							}
-						]
-					}
-				},
-				{
-					"name": "2. GET - Cari Media Berdasarkan Judul (Filter)",
+						}
+					],
 					"request": {
-						"url": "http://127.0.0.1:8000/api/media?title=Demon",
-						"method": "GET",
-						"header": [
-							{
-								"key": "Accept",
-								"value": "application/json"
-							}
-						]
-					}
-				},
-				{
-					"name": "3. GET - Filter Berdasarkan Genre",
-					"request": {
-						"url": "http://127.0.0.1:8000/api/media?genre=Action",
-						"method": "GET",
-						"header": [
-							{
-								"key": "Accept",
-								"value": "application/json"
-							}
-						]
-					}
-				},
-				{
-					"name": "4. POST - Tambah Media Baru (Happy Path: 201)",
-					"request": {
-						"url": "http://127.0.0.1:8000/api/media",
 						"method": "POST",
 						"header": [
-							{
-								"key": "Accept",
-								"value": "application/json"
-							},
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" }
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"title\": \"Jujutsu Kaisen\",\n  \"type\": \"Anime\",\n  \"genre\": \"Action\",\n  \"release_year\": 2020,\n  \"rating\": 8.6,\n  \"creator\": \"MAPPA\",\n  \"status\": \"Completed\"\n}"
+							"raw": "{\n  \"username\": \"demo_viewer\",\n  \"name\": \"Demo Viewer\",\n  \"email\": \"demo_viewer@flipplay.id\",\n  \"password\": \"password123\",\n  \"plan\": \"Free\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/register",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "register"]
 						}
 					}
 				},
 				{
-					"name": "5. POST - Judul Kosong (Failure Path: 422)",
+					"name": "2. POST - Register dengan Role Creator di Body (Security Check: Role Tetap User)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+									"const json = pm.response.json();",
+									"pm.test('Role tetap user (tidak boleh creator dari register)', () => pm.expect(json.user.role).to.eql('user'));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
 					"request": {
-						"url": "http://127.0.0.1:8000/api/media",
 						"method": "POST",
 						"header": [
-							{
-								"key": "Accept",
-								"value": "application/json"
-							},
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" }
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"type\": \"Anime\",\n  \"genre\": \"Action\",\n  \"release_year\": 2024,\n  \"rating\": 8.5\n}"
+							"raw": "{\n  \"username\": \"hacker_user\",\n  \"name\": \"Fake Creator\",\n  \"email\": \"fake_creator@flipplay.id\",\n  \"password\": \"password123\",\n  \"role\": \"creator\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/register",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "register"]
 						}
 					}
 				},
 				{
-					"name": "6. POST - Judul Duplikat (Failure Path: 422)",
+					"name": "3. POST - Register Gagal / Validasi (Failure Path: 422)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status 422 Unprocessable Entity', () => pm.response.to.have.status(422));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
 					"request": {
-						"url": "http://127.0.0.1:8000/api/media",
 						"method": "POST",
 						"header": [
-							{
-								"key": "Accept",
-								"value": "application/json"
-							},
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" }
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"title\": \"Steins;Gate\",\n  \"type\": \"Anime\",\n  \"genre\": \"Sci-Fi\",\n  \"release_year\": 2011,\n  \"rating\": 9.1\n}"
+							"raw": "{\n  \"username\": \"aldi_fp\",\n  \"name\": \"\",\n  \"email\": \"aldi@flipplay.id\",\n  \"password\": \"123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/register",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "register"]
 						}
 					}
 				},
 				{
-					"name": "7. GET - Detail Media & Kolektor (Show: 200)",
-					"request": {
-						"url": "http://127.0.0.1:8000/api/media/1",
-						"method": "GET",
-						"header": [
-							{
-								"key": "Accept",
-								"value": "application/json"
+					"name": "4. POST - Login Role User (Happy Path: 200)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+									"const json = pm.response.json();",
+									"pm.test('Mendapatkan access_token', () => pm.expect(json.access_token).to.be.a('string'));",
+									"pm.collectionVariables.set('user_token', json.access_token);"
+								],
+								"type": "text/javascript"
 							}
-						]
-					}
-				},
-				{
-					"name": "8. GET - Media Tidak Ada (Failure Path: 404)",
+						}
+					],
 					"request": {
-						"url": "http://127.0.0.1:8000/api/media/9999",
-						"method": "GET",
+						"method": "POST",
 						"header": [
-							{
-								"key": "Accept",
-								"value": "application/json"
-							}
-						]
-					}
-				},
-				{
-					"name": "9. PATCH - Perbarui Rating Media (Happy Path: 200)",
-					"request": {
-						"url": "http://127.0.0.1:8000/api/media/1",
-						"method": "PATCH",
-						"header": [
-							{
-								"key": "Accept",
-								"value": "application/json"
-							},
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" }
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"rating\": 9.5,\n  \"status\": \"Masterpiece\"\n}"
+							"raw": "{\n  \"email\": \"aldi@flipplay.id\",\n  \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "login"]
 						}
 					}
 				},
 				{
-					"name": "10. DELETE - Hapus Media (Happy Path: 200)",
-					"request": {
-						"url": "http://127.0.0.1:8000/api/media/9",
-						"method": "DELETE",
-						"header": [
-							{
-								"key": "Accept",
-								"value": "application/json"
+					"name": "5. POST - Login Role Creator dari Seeder (Happy Path: 200)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+									"const json = pm.response.json();",
+									"pm.test('Role adalah creator', () => pm.expect(json.user.role).to.eql('creator'));",
+									"pm.collectionVariables.set('creator_token', json.access_token);"
+								],
+								"type": "text/javascript"
 							}
-						]
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"creator@flipplay.id\",\n  \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "login"]
+						}
+					}
+				},
+				{
+					"name": "6. POST - Login Password Salah (Failure Path: 401)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status 401 Unauthorized', () => pm.response.to.have.status(401));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"aldi@flipplay.id\",\n  \"password\": \"salah_password\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "login"]
+						}
+					}
+				},
+				{
+					"name": "7. GET - Me / Profil User Aktif (Happy Path: 200)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{user_token}}" }
+						],
+						"url": {
+							"raw": "{{base_url}}/auth/me",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "me"]
+						}
+					}
+				},
+				{
+					"name": "8. GET - Me Tanpa Token (Failure Path: 401)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status 401 Unauthorized', () => pm.response.to.have.status(401));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Accept", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{base_url}}/auth/me",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "me"]
+						}
+					}
+				},
+				{
+					"name": "9. POST - Logout User (Happy Path: 200)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status 200 OK', () => pm.response.to.have.status(200));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{user_token}}" }
+						],
+						"url": {
+							"raw": "{{base_url}}/auth/logout",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "logout"]
+						}
+					}
+				},
+				{
+					"name": "10. GET - Me Dengan Token Setelah Logout (Failure Path: 401)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Token yang sudah logout ditolak (401)', () => pm.response.to.have.status(401));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{user_token}}" }
+						],
+						"url": {
+							"raw": "{{base_url}}/auth/me",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "me"]
+						}
 					}
 				}
 			]
 		},
 		{
-			"name": "2. Pengguna & Koleksi (Custom Action)",
+			"name": "2. Public Catalog Media (/api/media)",
 			"item": [
 				{
-					"name": "1. GET - Tampilkan Seluruh Pengguna",
+					"name": "1. GET - Tampilkan Semua Media (Public: 200)",
 					"request": {
-						"url": "http://127.0.0.1:8000/api/users",
 						"method": "GET",
-						"header": [
-							{
-								"key": "Accept",
-								"value": "application/json"
-							}
-						]
-					}
-				},
-				{
-					"name": "2. GET - Detail Pengguna & Koleksinya",
-					"request": {
-						"url": "http://127.0.0.1:8000/api/users/1",
-						"method": "GET",
-						"header": [
-							{
-								"key": "Accept",
-								"value": "application/json"
-							}
-						]
-					}
-				},
-				{
-					"name": "3. GET - Tampilkan Koleksi Pengguna Tertentu",
-					"request": {
-						"url": "http://127.0.0.1:8000/api/users/1/collection",
-						"method": "GET",
-						"header": [
-							{
-								"key": "Accept",
-								"value": "application/json"
-							}
-						]
-					}
-				},
-				{
-					"name": "4. POST - Tambah Media ke Koleksi (Happy Path: 201)",
-					"request": {
-						"url": "http://127.0.0.1:8000/api/users/2/collection",
-						"method": "POST",
-						"header": [
-							{
-								"key": "Accept",
-								"value": "application/json"
-							},
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"media_id\": 4\n}"
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"url": {
+							"raw": "{{base_url}}/media",
+							"host": ["{{base_url}}"],
+							"path": ["media"]
 						}
 					}
 				},
 				{
-					"name": "5. POST - Tambah Duplikat ke Koleksi (Failure Path: 422)",
+					"name": "2. GET - Cari Media Berdasarkan Judul (Public: 200)",
 					"request": {
-						"url": "http://127.0.0.1:8000/api/users/1/collection",
+						"method": "GET",
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"url": {
+							"raw": "{{base_url}}/media?title=Demon",
+							"host": ["{{base_url}}"],
+							"path": ["media"],
+							"query": [{ "key": "title", "value": "Demon" }]
+						}
+					}
+				},
+				{
+					"name": "3. GET - Filter Berdasarkan Genre (Public: 200)",
+					"request": {
+						"method": "GET",
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"url": {
+							"raw": "{{base_url}}/media?genre=Action",
+							"host": ["{{base_url}}"],
+							"path": ["media"],
+							"query": [{ "key": "genre", "value": "Action" }]
+						}
+					}
+				},
+				{
+					"name": "4. GET - Detail Media & Kolektor (Public: 200)",
+					"request": {
+						"method": "GET",
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"url": {
+							"raw": "{{base_url}}/media/1",
+							"host": ["{{base_url}}"],
+							"path": ["media", "1"]
+						}
+					}
+				},
+				{
+					"name": "5. GET - Media Tidak Ada (Failure Path: 404)",
+					"request": {
+						"method": "GET",
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"url": {
+							"raw": "{{base_url}}/media/9999",
+							"host": ["{{base_url}}"],
+							"path": ["media", "9999"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "3. Pengguna & Koleksi (Protected: auth:api)",
+			"item": [
+				{
+					"name": "1. GET - Daftar Pengguna Tanpa Token (Failure Path: 401)",
+					"request": {
+						"method": "GET",
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"url": {
+							"raw": "{{base_url}}/users",
+							"host": ["{{base_url}}"],
+							"path": ["users"]
+						}
+					}
+				},
+				{
+					"name": "2. GET - Tampilkan Seluruh Pengguna (Happy Path: 200)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{user_token}}" }
+						],
+						"url": {
+							"raw": "{{base_url}}/users",
+							"host": ["{{base_url}}"],
+							"path": ["users"]
+						}
+					}
+				},
+				{
+					"name": "3. GET - Detail Pengguna & Koleksinya (Happy Path: 200)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{user_token}}" }
+						],
+						"url": {
+							"raw": "{{base_url}}/users/2",
+							"host": ["{{base_url}}"],
+							"path": ["users", "2"]
+						}
+					}
+				},
+				{
+					"name": "4. GET - Tampilkan Koleksi Pengguna Tertentu (Happy Path: 200)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{user_token}}" }
+						],
+						"url": {
+							"raw": "{{base_url}}/users/2/collection",
+							"host": ["{{base_url}}"],
+							"path": ["users", "2", "collection"]
+						}
+					}
+				},
+				{
+					"name": "5. POST - Tambah Media ke Koleksi (Happy Path: 201)",
+					"request": {
 						"method": "POST",
 						"header": [
-							{
-								"key": "Accept",
-								"value": "application/json"
-							},
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{user_token}}" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"media_id\": 5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/users/2/collection",
+							"host": ["{{base_url}}"],
+							"path": ["users", "2", "collection"]
+						}
+					}
+				},
+				{
+					"name": "6. POST - Tambah Duplikat ke Koleksi (Failure Path: 422)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{user_token}}" }
 						],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n  \"media_id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/users/2/collection",
+							"host": ["{{base_url}}"],
+							"path": ["users", "2", "collection"]
 						}
 					}
 				},
 				{
-					"name": "6. DELETE - Hapus Media dari Koleksi (Happy Path: 200)",
+					"name": "7. DELETE - Hapus Media dari Koleksi (Happy Path: 200)",
 					"request": {
-						"url": "http://127.0.0.1:8000/api/users/2/collection/5",
 						"method": "DELETE",
 						"header": [
-							{
-								"key": "Accept",
-								"value": "application/json"
-							}
-						]
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{user_token}}" }
+						],
+						"url": {
+							"raw": "{{base_url}}/users/2/collection/5",
+							"host": ["{{base_url}}"],
+							"path": ["users", "2", "collection", "5"]
+						}
 					}
 				},
 				{
-					"name": "7. DELETE - Hapus Media Tidak Ada di Koleksi (Failure Path: 404)",
+					"name": "8. DELETE - Hapus Media Tidak Ada di Koleksi (Failure Path: 404)",
 					"request": {
-						"url": "http://127.0.0.1:8000/api/users/2/collection/1",
 						"method": "DELETE",
 						"header": [
-							{
-								"key": "Accept",
-								"value": "application/json"
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{user_token}}" }
+						],
+						"url": {
+							"raw": "{{base_url}}/users/2/collection/9",
+							"host": ["{{base_url}}"],
+							"path": ["users", "2", "collection", "9"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "4. Creator Studio & File Upload (auth:api + role:creator)",
+			"item": [
+				{
+					"name": "1. GET - Creator Studio Tanpa Token (Failure Path: 401)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Ditolak tanpa token (401)', () => pm.response.to.have.status(401));"
+								],
+								"type": "text/javascript"
 							}
-						]
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [{ "key": "Accept", "value": "application/json" }],
+						"url": {
+							"raw": "{{base_url}}/creator-studio/media",
+							"host": ["{{base_url}}"],
+							"path": ["creator-studio", "media"]
+						}
+					}
+				},
+				{
+					"name": "2. GET - Creator Studio Sebagai Role User (Failure Path: 403)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Role user ditolak (403 Forbidden)', () => pm.response.to.have.status(403));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{user_token}}" }
+						],
+						"url": {
+							"raw": "{{base_url}}/creator-studio/media",
+							"host": ["{{base_url}}"],
+							"path": ["creator-studio", "media"]
+						}
+					}
+				},
+				{
+					"name": "3. POST - Buat Konten Sebagai Role User (Failure Path: 403)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Role user ditolak (403 Forbidden)', () => pm.response.to.have.status(403));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{user_token}}" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Blocked Media\",\n  \"type\": \"Anime\",\n  \"genre\": \"Action\",\n  \"release_year\": 2024,\n  \"rating\": 8.0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/creator-studio/media",
+							"host": ["{{base_url}}"],
+							"path": ["creator-studio", "media"]
+						}
+					}
+				},
+				{
+					"name": "4. GET - List Konten Creator Studio Sebagai Creator (Happy Path: 200)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{creator_token}}" }
+						],
+						"url": {
+							"raw": "{{base_url}}/creator-studio/media",
+							"host": ["{{base_url}}"],
+							"path": ["creator-studio", "media"]
+						}
+					}
+				},
+				{
+					"name": "5. POST - Buat Konten Baru + Upload Thumbnail (Happy Path: 201)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+									"const json = pm.response.json();",
+									"if (json.data && json.data.id) { pm.collectionVariables.set('created_media_id', json.data.id); }"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{creator_token}}" }
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{ "key": "title", "value": "Jujutsu Kaisen", "type": "text" },
+								{ "key": "type", "value": "Anime", "type": "text" },
+								{ "key": "genre", "value": "Action", "type": "text" },
+								{ "key": "release_year", "value": "2020", "type": "text" },
+								{ "key": "rating", "value": "8.6", "type": "text" },
+								{ "key": "creator", "value": "MAPPA", "type": "text" },
+								{ "key": "status", "value": "Completed", "type": "text" },
+								{ "key": "thumbnail", "type": "file", "src": "" }
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/creator-studio/media",
+							"host": ["{{base_url}}"],
+							"path": ["creator-studio", "media"]
+						}
+					}
+				},
+				{
+					"name": "6. POST - Buat Konten Judul Kosong (Failure Path: 422)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{creator_token}}" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"type\": \"Anime\",\n  \"genre\": \"Action\",\n  \"release_year\": 2024,\n  \"rating\": 8.5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/creator-studio/media",
+							"host": ["{{base_url}}"],
+							"path": ["creator-studio", "media"]
+						}
+					}
+				},
+				{
+					"name": "7. POST - Buat Konten Judul Duplikat (Failure Path: 422)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{creator_token}}" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Steins;Gate\",\n  \"type\": \"Anime\",\n  \"genre\": \"Sci-Fi\",\n  \"release_year\": 2011,\n  \"rating\": 9.1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/creator-studio/media",
+							"host": ["{{base_url}}"],
+							"path": ["creator-studio", "media"]
+						}
+					}
+				},
+				{
+					"name": "8. POST - Upload Thumbnail Konten (Happy Path: 200)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{creator_token}}" }
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{ "key": "thumbnail", "type": "file", "src": "" }
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/creator-studio/media/{{created_media_id}}/thumbnail",
+							"host": ["{{base_url}}"],
+							"path": ["creator-studio", "media", "{{created_media_id}}", "thumbnail"]
+						}
+					}
+				},
+				{
+					"name": "9. POST - Upload Thumbnail Tanpa File / Tipe Salah (Failure Path: 422)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{creator_token}}" }
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{base_url}}/creator-studio/media/{{created_media_id}}/thumbnail",
+							"host": ["{{base_url}}"],
+							"path": ["creator-studio", "media", "{{created_media_id}}", "thumbnail"]
+						}
+					}
+				},
+				{
+					"name": "10. GET - Detail Konten di Creator Studio (Happy Path: 200)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{creator_token}}" }
+						],
+						"url": {
+							"raw": "{{base_url}}/creator-studio/media/{{created_media_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["creator-studio", "media", "{{created_media_id}}"]
+						}
+					}
+				},
+				{
+					"name": "11. PATCH - Perbarui Konten di Creator Studio (Happy Path: 200)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{creator_token}}" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"rating\": 9.5,\n  \"status\": \"Masterpiece\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/creator-studio/media/{{created_media_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["creator-studio", "media", "{{created_media_id}}"]
+						}
+					}
+				},
+				{
+					"name": "12. DELETE - Hapus Konten Sebagai Role User (Failure Path: 403)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{user_token}}" }
+						],
+						"url": {
+							"raw": "{{base_url}}/creator-studio/media/{{created_media_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["creator-studio", "media", "{{created_media_id}}"]
+						}
+					}
+				},
+				{
+					"name": "13. DELETE - Hapus Konten Sebagai Creator (Happy Path: 200)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Authorization", "value": "Bearer {{creator_token}}" }
+						],
+						"url": {
+							"raw": "{{base_url}}/creator-studio/media/{{created_media_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["creator-studio", "media", "{{created_media_id}}"]
+						}
 					}
 				}
 			]

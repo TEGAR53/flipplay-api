@@ -6,16 +6,22 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
 
-class User extends Authenticatable
+class User extends Authenticatable implements JWTSubject
 {
     use HasFactory, Notifiable;
+
+    public const ROLE_USER = 'user';
+    public const ROLE_CREATOR = 'creator';
 
     protected $fillable = [
         'username',
         'name',
         'email',
         'plan',
+        'role',
         'password',
     ];
 
@@ -32,9 +38,26 @@ class User extends Authenticatable
         ];
     }
 
+    public function getJWTIdentifier(): mixed
+    {
+        return $this->getKey();
+    }
+
+    public function getJWTCustomClaims(): array
+    {
+        return [
+            'role' => $this->role,
+        ];
+    }
+
     public function media(): BelongsToMany
     {
         return $this->belongsToMany(Media::class, 'media_user')
                     ->withTimestamps();
+    }
+
+    public function createdMedia(): HasMany
+    {
+        return $this->hasMany(Media::class, 'user_id');
     }
 }
